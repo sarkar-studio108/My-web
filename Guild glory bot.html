@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-site-verification" content="c1bBGc1e3G9f_x0tQU5733lIE0fyN7C9BLsx740k6mY" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FF Guild Glory Bot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .page { display: none; }
+    .page.active { display: block; }
+    .terminal-line { animation: fadeIn 0.25s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-gray-950 text-gray-100 font-mono min-h-screen flex items-center justify-center p-4">
+
+  <!-- Main Portal Card -->
+  <div class="w-full max-w-lg bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+    
+    <!-- Top Bar / Network Status Header -->
+    <div class="flex items-center justify-between pb-4 mb-6 border-b border-gray-800 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-gray-400 font-semibold tracking-wider uppercase">Node Status: Online</span>
+      </div>
+      <span class="text-gray-500 font-mono">v2.4.0-FF</span>
+    </div>
+
+    <!-- PAGE 1: START PAGE -->
+    <div id="page1" class="page active text-center py-4">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gray-800 border border-gray-700 text-3xl mb-4">
+        ⚡
+      </div>
+      <h1 class="text-2xl font-black tracking-wider text-white uppercase mb-1">Rocky Glory Bots</h1>
+      <p class="text-gray-400 text-xs mb-8 max-w-xs mx-auto">Automated Community Management & Tournament Sync Protocol</p>
+      
+      <div class="space-y-3">
+        <button onclick="goToPage(2)" class="w-full bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-bold py-3.5 px-6 rounded-xl transition duration-200 text-sm tracking-wide shadow-lg">
+          INITIALIZE CONSOLE ➔
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE 2: GUILD IDENTIFICATION -->
+    <div id="page2" class="page space-y-4">
+      <div class="text-center mb-4">
+        <h2 class="text-base font-bold text-gray-200 uppercase tracking-wider">Step 1: Guild Authentication</h2>
+        <p class="text-gray-500 text-xs">Enter verified game identifiers below</p>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-gray-400 mb-1 tracking-wider uppercase">Guild Owner UID</label>
+          <div class="relative">
+            <input type="text" id="ownerUid" placeholder="Enter Leader UID (e.g. 10928374)" class="w-full bg-gray-950 border border-gray-800 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-orange-500 transition placeholder-gray-600">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-400 mb-1 tracking-wider uppercase">Guild ID / UID</label>
+          <div class="relative">
+            <input type="text" id="guildUid" placeholder="Enter Guild ID (e.g. 98765432)" class="w-full bg-gray-950 border border-gray-800 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-orange-500 transition placeholder-gray-600">
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-3 pt-4">
+        <button onclick="goToPage(1)" class="w-1/3 bg-gray-800 hover:bg-gray-700 font-bold py-3 rounded-xl transition duration-200 text-xs text-gray-300">
+          ◀ BACK
+        </button>
+        <button onclick="validatePage2()" class="w-2/3 bg-orange-600 hover:bg-orange-500 font-bold py-3 rounded-xl transition duration-200 text-xs tracking-wider uppercase text-white">
+          CONTINUE TO CONFIG ➔
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE 3: BOT & GLORY SELECTION -->
+    <div id="page3" class="page space-y-5">
+      <div class="text-center">
+        <h2 class="text-base font-bold text-gray-200 uppercase tracking-wider">Step 2: Dispatch Parameters</h2>
+        <p class="text-gray-500 text-xs">Select instance count and glory targets</p>
+      </div>
+
+      <!-- Select Bot Instance -->
+      <div class="space-y-2">
+        <label class="block text-xs font-bold text-gray-400 tracking-wider uppercase">SUPPORT BOT INSTANCES</label>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" onclick="selectBot(this, '2 Bot')" class="bot-btn bg-gray-950 border border-gray-800 py-2.5 rounded-xl text-xs font-bold hover:border-gray-600 transition">2 BOT</button>
+          <button type="button" onclick="selectBot(this, '4 Bot')" class="bot-btn bg-gray-950 border border-gray-800 py-2.5 rounded-xl text-xs font-bold hover:border-gray-600 transition">4 BOT</button>
+          <button type="button" onclick="selectBot(this, '6 Bot')" class="bot-btn bg-gray-950 border border-gray-800 py-2.5 rounded-xl text-xs font-bold hover:border-gray-600 transition">6 BOT</button>
+          <button type="button" onclick="selectBot(this, '8 Bot')" class="bot-btn bg-gray-950 border border-gray-800 py-2.5 rounded-xl text-xs font-bold hover:border-gray-600 transition">8 BOT</button>
+        </div>
+      </div>
+
+      <!-- Select Target Glory -->
+      <div class="space-y-2">
+        <label class="block text-xs font-bold text-gray-400 tracking-wider uppercase">GLORY TARGET QUOTA</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="selectGlory(this, '50k')" class="glory-btn bg-gray-950 border border-gray-800 py-2.5 rounded-xl text-xs font-bold hover:border-gray-600 transition">50K GLORY</button>
+          <button type="button" onclick="selectGlory(this, '75k')" class="glory-btn bg-gray-950 border border-gray-800 py-2.5 rounded-xl text-xs font-bold hover:border-gray-600 transition">75K GLORY</button>
+          <button type="button" onclick="selectGlory(this, '100k')" class="glory-btn bg-gray-950 border border-gray-800 py-2.5 rounded-xl text-xs font-bold hover:border-gray-600 transition">100K GLORY</button>
+          <button type="button" onclick="selectGlory(this, '120k')" class="glory-btn bg-gray-950 border border-gray-800 py-2.5 rounded-xl text-xs font-bold hover:border-gray-600 transition">120K GLORY</button>
+        </div>
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button onclick="goToPage(2)" class="w-1/3 bg-gray-800 hover:bg-gray-700 font-bold py-3 rounded-xl transition duration-200 text-xs text-gray-300">
+          ◀ BACK
+        </button>
+        <button onclick="startProcess()" class="w-2/3 bg-orange-600 hover:bg-orange-500 font-bold py-3 rounded-xl transition duration-200 text-xs tracking-wider uppercase text-white">
+          DISPATCH BOT PAYLOAD ➔
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE 4: SYSTEM CONSOLE LOG -->
+    <div id="page4" class="page space-y-4">
+      <div class="flex items-center justify-between border-b border-gray-800 pb-2">
+        <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Execution Stream</span>
+        <span id="percentCounter" class="text-xs text-emerald-400 font-bold">0%</span>
+      </div>
+
+      <!-- Terminal Output Screen (Green Text) -->
+      <div id="terminal" class="bg-black border border-emerald-900/60 rounded-xl p-4 text-xs text-emerald-400 h-52 overflow-y-auto space-y-1.5 font-mono shadow-inner shadow-emerald-950">
+        <!-- Lines print dynamically -->
+      </div>
+
+      <!-- Final Status Component -->
+      <div id="successBox" class="hidden bg-gray-950 border border-emerald-900/60 p-4 rounded-xl text-center space-y-2">
+        <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800">
+          ✓
+        </div>
+        <p class="text-emerald-400 font-bold text-sm tracking-wide">Guild Bot Protocol Completed Successfully!</p>
+        <p class="text-gray-500 text-xs">All session nodes synchronized and deployed to queue.</p>
+        <button onclick="resetConsole()" class="mt-2 bg-gray-800 hover:bg-gray-700 text-gray-200 font-bold py-2 px-5 rounded-lg text-xs transition">
+          Return to Dashboard
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let selectedBots = '';
+    let selectedGlory = '';
+
+    function goToPage(pageNumber) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(`page${pageNumber}`).classList.add('active');
+    }
+
+    function validatePage2() {
+      const owner = document.getElementById('ownerUid').value.trim();
+      const guild = document.getElementById('guildUid').value.trim();
+      if (!owner || !guild) {
+        alert('Please fill out both the Guild Owner UID and Guild UID.');
+        return;
+      }
+      goToPage(3);
+    }
+
+    function selectBot(btn, value) {
+      document.querySelectorAll('.bot-btn').forEach(b => {
+        b.classList.remove('bg-orange-950/60', 'border-orange-600', 'text-orange-400');
+        b.classList.add('bg-gray-950', 'border-gray-800', 'text-gray-100');
+      });
+      btn.classList.remove('bg-gray-950', 'border-gray-800', 'text-gray-100');
+      btn.classList.add('bg-orange-950/60', 'border-orange-600', 'text-orange-400');
+      selectedBots = value;
+    }
+
+    function selectGlory(btn, value) {
+      document.querySelectorAll('.glory-btn').forEach(b => {
+        b.classList.remove('bg-orange-950/60', 'border-orange-600', 'text-orange-400');
+        b.classList.add('bg-gray-950', 'border-gray-800', 'text-gray-100');
+      });
+      btn.classList.remove('bg-gray-950', 'border-gray-800', 'text-gray-100');
+      btn.classList.add('bg-orange-950/60', 'border-orange-600', 'text-orange-400');
+      selectedGlory = value;
+    }
+
+    function startProcess() {
+      if (!selectedBots || !selectedGlory) {
+        alert('Please select both bot instances and a glory target quota.');
+        return;
+      }
+
+      goToPage(4);
+      const terminal = document.getElementById('terminal');
+      const percentCounter = document.getElementById('percentCounter');
+      terminal.innerHTML = '';
+      document.getElementById('successBox').classList.add('hidden');
+
+      const ownerUid = document.getElementById('ownerUid').value;
+      const guildUid = document.getElementById('guildUid').value;
+
+      const lines = [
+        `[INIT] Authenticating session headers... OK`,
+        `[SYNC] Connecting target Guild ID: ${guildUid}`,
+        `[AUTH] Owner UID match confirmed: ${ownerUid}`,
+        `[ALLOC] Deploying ${selectedBots} instance cluster...`,
+        `[TARGET] Setting target glory payload to ${selectedGlory}`,
+        `[EXEC] Validating active server handshakes...`,
+        `[QUEUE] Pushing deployment payload to active queue...`,
+        `[COMPLETE] Execution cycle finished without errors.`
+      ];
+
+      lines.forEach((line, index) => {
+        setTimeout(() => {
+          const div = document.createElement('div');
+          div.className = 'terminal-line';
+          div.textContent = line;
+          terminal.appendChild(div);
+          terminal.scrollTop = terminal.scrollHeight;
+
+          const progress = Math.round(((index + 1) / lines.length) * 100);
+          percentCounter.textContent = `${progress}%`;
+
+          if (index === lines.length - 1) {
+            setTimeout(() => {
+              document.getElementById('successBox').classList.remove('hidden');
+            }, 400);
+          }
+        }, index * 500);
+      });
+    }
+
+    function resetConsole() {
+      selectedBots = '';
+      selectedGlory = '';
+      document.getElementById('ownerUid').value = '';
+      document.getElementById('guildUid').value = '';
+      document.querySelectorAll('.bot-btn, .glory-btn').forEach(b => {
+        b.classList.remove('bg-orange-950/60', 'border-orange-600', 'text-orange-400');
+        b.classList.add('bg-gray-950', 'border-gray-800', 'text-gray-100');
+      });
+      goToPage(1);
+    }
+  </script>
+</body>
+</html>                       
